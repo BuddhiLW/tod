@@ -30,6 +30,7 @@ Xfce, Hyprland, sway, swww, swaybg, feh, xwallpaper and nitrogen are
 built in, and lazywal plays video wallpapers; register more with
 `tod-wallpaper-register-setter'."
   {:elisp/package {:author "Pedro G. Branquinho <pedrogbranquinho@gmail.com>"
+                   :assisted-by ["Claude" "DeepSeek" "Kimi" "GPT"]
                    :url "https://github.com/BuddhiLW/tod"
                    :version "0.1.0"
                    :package-requires [[emacs "29.1"]]
