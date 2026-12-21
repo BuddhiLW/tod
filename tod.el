@@ -3,6 +3,10 @@
 ;; Copyright (C) 2026 Pedro G. Branquinho
 
 ;; Author: Pedro G. Branquinho <pedrogbranquinho@gmail.com>
+;; Assisted-by: Claude
+;; Assisted-by: DeepSeek
+;; Assisted-by: Kimi
+;; Assisted-by: GPT
 ;; URL: https://github.com/BuddhiLW/tod
 ;; Version: 0.1.0
 ;; Package-Requires: ((emacs "29.1") (clel "0.8.0"))

@@ -26,9 +26,13 @@ tod adds the twilight phases, seasons, months and holidays, wallpaper setters
 for GNOME, KDE, Cinnamon, XFCE, sway, Hyprland and X11, and generated
 contrast-checked palettes.
 
-tod is written in ClojureElisp: every `tod*.el` is generated from `src/**/*.cljel`
-in the same repository and committed. It depends on `clel`, the ClojureElisp
-runtime, submitted first in its own pull request ("Add recipe for clel").
+tod is written entirely in ClojureElisp and is its showcase: every `tod*.el`
+is generated from `src/**/*.cljel` in the same repository and committed. The
+compiler is not bundled; tod depends on `clel`, the ClojureElisp runtime
+already on MELPA, through `Package-Requires`.
+
+LLMs (Claude, DeepSeek, Kimi and GPT) helped write the code, and every file
+carries the matching `Assisted-by:` lines under Author.
 
 ### Direct link to the package repository
 
@@ -46,15 +50,15 @@ Maintainer.
 
 - [x] The package is released under a GPL-Compatible Free Software License (GPL-3.0-or-later)
 - [x] I've read CONTRIBUTING.org
-- [ ] LLMs were used to generate some of the code, and if so, I've added an `Assisted-by:` line as described in CONTRIBUTING.org
+- [x] LLMs were used to generate some of the code, and if so, I've added an `Assisted-by:` line as described in CONTRIBUTING.org
 - [x] I understand the package must have been maintained in a public repository for 1 month or more
 - [x] I've used the latest version of package-lint to check for packaging issues, and addressed its feedback
 - [x] My elisp byte-compiles cleanly
 - [x] I've used `M-x checkdoc` to check the package's documentation strings
 - [x] I've built and installed the package using the instructions in CONTRIBUTING.org
 
-The repository has been public since 2026-09-24, so the month runs to
-2026-10-24; until then this pull request stays a draft.
+The repository has been public since 2026-09-24, so the month ran out on
+2026-10-24.
 
 ### Local checks behind the checklist
 
@@ -69,6 +73,6 @@ The repository has been public since 2026-09-24, so the month runs to
 ### Order
 
 1. clel on MELPA (see clojure-elisp `docs/melpa/PULL_REQUEST.md`).
-2. BuddhiLW/tod public (2026-09-24); CI fetches clel.el from the clojure-elisp
-   v0.8.1 tag, the release whose clel.el passes checkdoc on Emacs 28 to 31.
+2. BuddhiLW/tod public (2026-09-24); CI installs clel from MELPA, and tod is
+   compiled with the clojure-elisp v0.8.6 release, the one MELPA's clel is built from.
 3. This pull request, a draft until clel is in MELPA and the month has passed.

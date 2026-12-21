@@ -11,9 +11,20 @@ the month and the calendar periods in effect. Ordered rules turn that into a
 repairs to readable contrast. `tod-mode` keeps the look current, waking at each
 twilight boundary rather than polling.
 
-tod is written in [ClojureElisp](https://github.com/BuddhiLW/clojure-elisp):
-the sources are `src/**/*.cljel` and the `tod*.el` files at the root are
-generated from them and committed.
+![tod in Emacs: the cljel source of tod.sky beside M-x tod-describe, under the sky palette](docs/img/tod-emacs.png)
+
+*`src/tod/sky.cljel` on the left, `M-x tod-describe` on the right, both
+painted by the `(:palette sky)` look at astronomical twilight.*
+
+tod is written entirely in [ClojureElisp](https://github.com/BuddhiLW/clojure-elisp)
+and doubles as its showcase: the sources are `src/**/*.cljel`, and the
+`tod*.el` files at the root are generated from them and committed. The
+compiler is not bundled. tod depends on
+[clel](https://melpa.org/#/clel), the ClojureElisp runtime released on MELPA,
+which `package-install` pulls in like any other dependency.
+
+LLMs (Claude, DeepSeek, Kimi and GPT) helped write the code; every file
+carries an `Assisted-by:` line as MELPA's CONTRIBUTING asks.
 
 ## Setup
 
