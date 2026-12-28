@@ -23,6 +23,10 @@ sun, the moon, the signs, the planetary hours, today's boundaries and
 the look tod picked.  Put %%(tod-diary-sun) in a diary or Org file to
 see the day's twilight times in the agenda.
 
+The default looks prefer the ef-themes, which are on GNU ELPA, and fall
+back to the modus themes bundled with Emacs.  To install them, run
+M-x package-refresh-contents and then M-x package-install RET ef-themes.
+
 Wallpapers come from `tod-wallpaper-directory', organised as
 SEASON/PHASE/, with any for either part and _period/NAME/ or _month/MM/
 for calendar overrides.  Setters for GNOME, Cinnamon, MATE, KDE Plasma,
@@ -30,7 +34,7 @@ Xfce, Hyprland, sway, swww, swaybg, feh, xwallpaper and nitrogen are
 built in, and lazywal plays video wallpapers; register more with
 `tod-wallpaper-register-setter'."
   {:elisp/package {:author "Pedro G. Branquinho <pedrogbranquinho@gmail.com>"
-                   :assisted-by ["Claude" "DeepSeek" "Kimi" "GPT"]
+                   :assisted-by "Claude:claude-opus-5-5\n;;   DeepSeek:deepseek-v4-1-flash\n;;   Kimi:k3\n;;   GPT:gpt-6-sol\n;;   Claude:claude-opus-5-6"
                    :url "https://github.com/BuddhiLW/tod"
                    :version "0.1.0"
                    :package-requires [[emacs "29.1"]]
@@ -156,7 +160,6 @@ Each is called with the new phase, the old phase and the moment."
 
 (declare-function dbus-register-signal "dbus")
 (declare-function dbus-unregister-object "dbus")
-(declare-function package-install "package")
 
 (defvar tod--timer nil
   "Timer that wakes tod at the next boundary.")
@@ -203,7 +206,7 @@ Each is called with the new phase, the old phase and the moment."
 (defn cache-directory
   "Return the directory for tod's extracted frames and palettes."
   []
-  (expand-file-name "tod" (or (getenv "XDG_CACHE_HOME") (expand-file-name "~/.cache"))))
+  (expand-file-name "tod" (xdg-cache-home)))
 
 (defn holiday-list
   "Return the holiday list periods are drawn from."
@@ -498,10 +501,3 @@ The next boundary restores the real look."
     (when (get look :theme)
       (theme/switch (get look :theme)))
     (message "Previewing %s in %s: %s" phase season (or (get look :theme) "no theme"))))
-
-(defn ^:autoload install-themes
-  "Install the ef-themes collection, which tod's defaults prefer."
-  []
-  (interactive)
-  (when (y-or-n-p "Install ef-themes from GNU ELPA? ")
-    (package-install 'ef-themes)))

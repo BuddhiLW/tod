@@ -3,10 +3,11 @@
 ;; Copyright (C) 2026 Pedro G. Branquinho
 
 ;; Author: Pedro G. Branquinho <pedrogbranquinho@gmail.com>
-;; Assisted-by: Claude
-;; Assisted-by: DeepSeek
-;; Assisted-by: Kimi
-;; Assisted-by: GPT
+;; Assisted-by: Claude:claude-opus-5-5
+;;   DeepSeek:deepseek-v4-1-flash
+;;   Kimi:k3
+;;   GPT:gpt-6-sol
+;;   Claude:claude-opus-5-6
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;; This file is not part of GNU Emacs.

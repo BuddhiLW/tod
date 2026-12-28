@@ -23,8 +23,11 @@ compiler is not bundled. tod depends on
 [clel](https://melpa.org/#/clel), the ClojureElisp runtime released on MELPA,
 which `package-install` pulls in like any other dependency.
 
-LLMs (Claude, DeepSeek, Kimi and GPT) helped write the code; every file
-carries an `Assisted-by:` line as MELPA's CONTRIBUTING asks.
+LLMs helped write the code; every file carries an `Assisted-by:` field as
+MELPA's CONTRIBUTING asks. It starts with the models in use when tod was
+created, in September 2026: Claude Opus 5.5, DeepSeek V4.1 Flash, Kimi K3 and
+GPT-6 Sol. When a later change is written with another model, that model is
+added to the field in the same commit; Claude Opus 5.6 is the first such entry.
 
 ## Setup
 
@@ -38,7 +41,8 @@ carries an `Assisted-by:` line as MELPA's CONTRIBUTING asks.
 picked and which wallpaper setters work in your session.
 
 The default looks prefer the seasonal [ef-themes](https://protesilaos.com/emacs/ef-themes)
-(`M-x tod-install-themes`) and fall back to the modus themes bundled with Emacs.
+and fall back to the modus themes bundled with Emacs. The ef-themes are on GNU
+ELPA: run `M-x package-refresh-contents`, then `M-x package-install RET ef-themes`.
 
 ### Agenda
 

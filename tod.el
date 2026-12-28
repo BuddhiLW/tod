@@ -3,10 +3,11 @@
 ;; Copyright (C) 2026 Pedro G. Branquinho
 
 ;; Author: Pedro G. Branquinho <pedrogbranquinho@gmail.com>
-;; Assisted-by: Claude
-;; Assisted-by: DeepSeek
-;; Assisted-by: Kimi
-;; Assisted-by: GPT
+;; Assisted-by: Claude:claude-opus-5-5
+;;   DeepSeek:deepseek-v4-1-flash
+;;   Kimi:k3
+;;   GPT:gpt-6-sol
+;;   Claude:claude-opus-5-6
 ;; URL: https://github.com/BuddhiLW/tod
 ;; Version: 0.1.0
 ;; Package-Requires: ((emacs "29.1") (clel "0.8.0"))
@@ -39,6 +40,10 @@
 ;; sun, the moon, the signs, the planetary hours, today's boundaries and
 ;; the look tod picked.  Put %%(tod-diary-sun) in a diary or Org file to
 ;; see the day's twilight times in the agenda.
+;;
+;; The default looks prefer the ef-themes, which are on GNU ELPA, and fall
+;; back to the modus themes bundled with Emacs.  To install them, run
+;; M-x package-refresh-contents and then M-x package-install RET ef-themes.
 ;;
 ;; Wallpapers come from `tod-wallpaper-directory', organised as
 ;; SEASON/PHASE/, with any for either part and _period/NAME/ or _month/MM/
@@ -186,8 +191,6 @@ Each is called with the new phase, the old phase and the moment."
 
 (declare-function dbus-unregister-object "dbus")
 
-(declare-function package-install "package")
-
 (defvar tod--timer nil
   "Timer that wakes tod at the next boundary.")
 
@@ -235,9 +238,7 @@ Each is called with the new phase, the old phase and the moment."
 
 (defun tod-cache-directory ()
   "Return the directory for tod's extracted frames and palettes."
-  (expand-file-name "tod"
-                    (or (getenv "XDG_CACHE_HOME")
-                        (expand-file-name "~/.cache"))))
+  (expand-file-name "tod" (xdg-cache-home)))
 
 (defun tod-holiday-list ()
   "Return the holiday list periods are drawn from."
@@ -632,13 +633,6 @@ The next boundary restores the real look."
              phase
              season
              (or (clel-get look :theme) "no theme"))))
-
-;;;###autoload
-(defun tod-install-themes ()
-  "Install the ef-themes collection, which tod's defaults prefer."
-  (interactive)
-  (when (y-or-n-p "Install ef-themes from GNU ELPA? ")
-    (package-install 'ef-themes)))
 
 (provide 'tod)
 ;;; tod.el ends here

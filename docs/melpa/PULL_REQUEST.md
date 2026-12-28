@@ -31,8 +31,9 @@ is generated from `src/**/*.cljel` in the same repository and committed. The
 compiler is not bundled; tod depends on `clel`, the ClojureElisp runtime
 already on MELPA, through `Package-Requires`.
 
-LLMs (Claude, DeepSeek, Kimi and GPT) helped write the code, and every file
-carries the matching `Assisted-by:` lines under Author.
+LLMs (Claude Opus 5.5 and 5.6, DeepSeek V4.1 Flash, Kimi K3 and GPT-6 Sol) helped
+write the code, and every file carries the matching `Assisted-by:` field under
+Author.
 
 ### Direct link to the package repository
 
